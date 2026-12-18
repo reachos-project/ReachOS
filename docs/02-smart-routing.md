@@ -62,13 +62,11 @@ next to it; **the coordinator is the one who runs it.**
 ⭐ **Why the line is the act and not the place — three reasons, none of them competence:**
 
 1. **The reversal may not exist through the same channel.** Some systems can be restored
-   through the same interface you changed them with. A network or firewall change can **cut the
-   channel you would repair it through**, and recovery becomes physical. A host that other
-   services depend on turns a small mistake into an outage of everything else.
-2. **Containment is the number of hands, not the list of commands.** Access to a critical
-   device is best held through a dedicated credential that can be revoked without touching
-   anyone else's — a property that holds only while that credential stays out of every other
-   agent's envelope.
+   through the same interface you changed them with. A network change can **cut the channel you
+   would repair it through**, and recovery becomes physical. A system that others depend on turns
+   a small mistake into an outage of everything else.
+2. **Containment is the number of hands, not the list of commands.** The fewer envelopes that
+   can act on a live system, the less one mistake, or one compromised agent, can do to it.
 3. **With an agent acting, verification arrives after the fact.** Rule 1 forbids delegating
    verification to whoever delivered, and the coordinator answers to the user. Measured in one
    deployment, on one day: of three deliveries verified before running, **two had defects** —
@@ -100,7 +98,7 @@ right, the permission was missing — is the one we acted on. It is not the only
 supports. The alternative is that **the partition by domain did not match the shape of the
 work**: that infrastructure and coordination were most of what there was to do, and that
 specialists for domains nobody was working in went unused because there was nothing to send
-them. `docs/00` opens by asserting that specialisation with coordination is the answer to a
+them. `docs/00-overview.md` opens by asserting that specialisation with coordination is the answer to a
 saturating generalist session. **This measurement is the closest thing in this repo to a test
 of that assertion, and it does not settle it.**
 

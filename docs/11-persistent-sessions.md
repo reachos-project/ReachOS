@@ -119,7 +119,7 @@ cross-check it against the passive one for whatever happened after the last entr
 
 ⚠️ **Mark the iteration log as active on the active shelf** (`templates/ACTIVE.template.md`),
 so a resumed session reads it *before* touching that domain — and remove the mark when the
-iteration closes. The shelf, not the memory index: the two have opposite lifecycles (`docs/10`).
+iteration closes. The shelf, not the memory index: the two have opposite lifecycles (`docs/10-session-lifecycle.md`).
 A permanent marker is noise; an absent one is a lost thread.
 
 ## Principles

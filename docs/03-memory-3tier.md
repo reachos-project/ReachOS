@@ -138,4 +138,4 @@ For long iterations with a risk of interruption (in-the-field debugging, very lo
 maintain an **iteration log** with the current state, what failed, what worked, and pending items.
 Mark it as active on the **active shelf** (`templates/ACTIVE.template.md`) — not in the memory
 index — so that a resumed session reads it first. Remove the mark when the iteration closes.
-The shelf is where work in flight lives; the index is for stable pointers (`docs/10`).
+The shelf is where work in flight lives; the index is for stable pointers (`docs/10-session-lifecycle.md`).

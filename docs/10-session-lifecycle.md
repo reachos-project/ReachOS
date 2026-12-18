@@ -8,6 +8,11 @@ anything: **how a session opens** and **how it closes**. Get them wrong and the 
 accumulates files nobody reads and loses the one thing that does not survive on its own — what
 was learned about working with this particular person.
 
+> **Installable:** the opening and closing described here ship as the skills
+> `kit/claude/skills/session-start` and `session-close`, the single gather
+> `kit/tools/session_gather.py`, and the compaction hooks in `kit/claude/hooks/`. See
+> [`INSTALL.md`](../INSTALL.md), steps 5 and 7.
+
 ## Three places, not one
 
 | Where | What lives there | Read |
@@ -135,7 +140,7 @@ Run it when the user signals the end — and accept that it will sometimes be sk
 3. **Sweep the active shelf** — what closed, what is stale, what is now overdue.
 4. **Diff the memory index** against the snapshot and let the user revert any line.
 5. **Write the narrative log** (below).
-6. **Write new memories**, by tier policy.
+6. **Write new memories**, by the rules for each tier.
 7. **Re-baseline the snapshot** and log the close.
 
 ⚠️ **The close must be invoked, so design for it being skipped.** If the user simply restarts,
