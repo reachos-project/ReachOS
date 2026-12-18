@@ -1,0 +1,22 @@
+{
+  "_comment": "Copy to <project>/.claude/reachos-kit.json. Relative paths resolve against the project root. Keys starting with _ are ignored.",
+  "db_path": "state/assistant.db",
+  "state_dir": "state",
+  "compact_dir": "state/compact",
+  "active_path": "ACTIVE.md",
+  "memory_index_path": "memory/MEMORY.md",
+  "warm_memory_dir": "memory",
+  "narrative_log_path": "memory/narrative-log.md",
+  "tools_dir": "tools",
+  "shelf_max_kb": 64,
+  "index_max_kb": 24,
+  "summary_language": "English",
+  "memory_agent": "knowledge-steward",
+  "actor": "coordinator",
+  "segment_gate": {
+    "_comment": "The gate stays OFF while 'since' is null. To arm it, set 'since' to the current UTC time as YYYYMMDDTHHMMSS.",
+    "since": null,
+    "launched_ttl_hours": 4,
+    "free_tools": ["Agent", "Task", "Read", "ToolSearch", "AskUserQuestion"]
+  }
+}
