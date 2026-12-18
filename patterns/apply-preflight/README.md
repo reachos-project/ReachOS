@@ -61,7 +61,7 @@ blindness comes back.
 findings in front of them. The agent that wrote the script does not get to wave it through,
 whatever it has concluded about the finding.
 
-The reason is the same as the autonomy boundary in `docs/01` (Rule 8): *"this BLOCK is a false
+The reason is the same as the autonomy boundary in `docs/01-orchestration.md` (Rule 8): *"this BLOCK is a false
 positive"* is the author's judgement about the author's own work, formed with the assumptions
 that produced both the script and the belief that it is fine. It is also rarely worth what it
 costs: an override buys the author's convenience, not a capability the person was missing. A

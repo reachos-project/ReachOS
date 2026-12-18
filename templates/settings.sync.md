@@ -2,7 +2,7 @@
 
 <!--
   Use this when the assistant's configuration directory is selected per entry path
-  (local vs remote, one shell branch) — see docs/11. Fill the table for your installation
+  (local vs remote, one shell branch) — see docs/11-persistent-sessions.md. Fill the table for your installation
   and keep it next to the vaults. Nothing here should contain secrets or real paths.
 -->
 
