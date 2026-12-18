@@ -5,9 +5,9 @@ for orchestrating a team of specialised AI agents under a central coordinator (a
 It documents the patterns that an organisation can study and reuse: request routing, quality
 control, persistent memory, security guardrails, and confined automation.
 
-> **Notice.** This is a *reference architecture*, not production-ready software. Names, companies,
-> agents, personas, and paths are **fictional and illustrative**. Adapt the templates to your
-> context before use.
+> **Notice.** This is a *reference architecture* with an **installable core** (`kit/`, see
+> [`INSTALL.md`](INSTALL.md)) for one runtime. Names, companies, agents, personas, and paths are
+> **fictional and illustrative**. Adapt the templates and the kit to your context before use.
 >
 > ⭐ **Numbers are different, and deliberately so.** Any figure introduced as a **measurement**
 > — *"measured in one deployment"*, *"measured here"*, and the like — is **real**: it comes from a
@@ -40,7 +40,10 @@ User → Coordinator → Specialist agent → Coordinator → User
 1. [`docs/13-runtime-requirements.md`](docs/13-runtime-requirements.md) — the six things the
    host must provide, and the order of instantiation. Read it before copying any template:
    it is what decides whether your stack can host this at all.
-2. [`templates/onboarding-interview.md`](templates/onboarding-interview.md) — the first-run
+2. [`INSTALL.md`](INSTALL.md) — **if your runtime is Claude Code:** which file each template
+   becomes, where the kit goes, how hooks are registered, and two probes per step (one that must
+   pass, one that must be caught). `python3 tools/kit_probe.py all` checks the whole installation.
+3. [`templates/onboarding-interview.md`](templates/onboarding-interview.md) — the first-run
    interview. Without it the system has a routing map and no idea who it works for.
 
 The pattern families that sit on top of this skeleton:
@@ -72,6 +75,7 @@ The pattern families that sit on top of this skeleton:
 - **Memory** (`docs/03-memory-3tier.md`): hot (every session) · warm (on-demand) · cold (semantic archive).
 - **Memory index** (`templates/MEMORY-INDEX.template.md`): pointers only, one line each, with a ceiling — the shelf's stable twin.
 - **Guardrails** (`docs/05-guardrails.md`): 3 layers — matcher → content inspection → backups.
+- **Security hooks** (`docs/16-security-hooks.md`): the installable guards, layer by layer, each with a probe that must be refused and one that must pass.
 - **Provenance** (`patterns/provenance-and-dating/`): `source:` answers *how do I know this*; `created:` answers *since when*; `mtime` answers neither.
 - **Retirement** (`patterns/retiring-instruments/`): drain first, mark only what cannot be drained, verify by discovery.
 - **Time** (`docs/09-clocks-and-routines.md`): a clock dies when answered; a routine never dies. Both live in the store, not in prose.
@@ -96,6 +100,8 @@ The pattern families that sit on top of this skeleton:
 
 | Folder | Contents |
 |---|---|
+| `INSTALL.md` | Installing the kit on Claude Code, step by step, with probes. |
+| `kit/` | The installable core: hooks, skills, rules, tools (store, gathers, verifiers, probes), example settings. |
 | `docs/` | The "why" and "how" of each pattern, in prose. |
 | `templates/` | Parameterisable skeletons with `{{TOKEN}}` placeholders. |
 | `examples/` | A complete fictional instance ("Halcyon Consulting"), an example schema, and guardrail skeletons. |
@@ -116,6 +122,11 @@ Each template uses `{{UPPERCASE_IN_BRACES}}` tokens. Replace them with your own 
 | `{{SHELF_MAX_KB}}` | Size ceiling of the active shelf (`templates/ACTIVE.template.md`), above which its change-watcher stops computing | `64` |
 | `{{INDEX_MAX_KB}}` | Size ceiling of the memory index (`templates/MEMORY-INDEX.template.md`); past the host's limit for an auto-loaded file the excess is dropped silently | `24` |
 | `{{DB_PATH}}` | State database | `./state/assistant.db` |
+| `{{ORG_NAME}}` | Organisation the coordinator serves | `Halcyon Consulting` |
+| `{{OWNER_DOMAINS}}`, `{{OWNER_VALUES}}` | The user's work areas and values (from the onboarding interview) | `strategy, delivery` |
+| `{{PREFERRED_LANGUAGE}}`, `{{PREFERRED_TONE}}` | Language and tone of every answer | `English`, `direct` |
+| `{{STYLE_PROFILES_DIR}}` | Where the user's writing-style profiles live | `./styles` |
+| `{{TIMEZONE}}` | Time zone of routines | `Europe/London` |
 
 ## What this repo does NOT contain
 
@@ -158,7 +169,7 @@ of their respective owners. See [`NOTICE`](NOTICE).
 
 This repository uses a dual licence:
 
-- **Code, templates, and skeletons** (`templates/`, `examples/`):
+- **Code, templates, and skeletons** (`kit/`, `templates/`, `examples/`):
   [Apache License 2.0](LICENSE)
 - **Documentation** (`docs/`, `patterns/`, `README.md`, `GLOSSARY.md`, `CONTRIBUTING.md`):
   [CC-BY-4.0](LICENSE-docs)

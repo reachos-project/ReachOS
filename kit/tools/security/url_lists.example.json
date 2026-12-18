@@ -1,0 +1,16 @@
+{
+  "_note": "EXAMPLE lists for url_guard.py -- common industry practice, not anyone's real configuration. 'deny' = paste and file-drop sites, request catchers and tunnels (classic exfiltration endpoints), URL shorteners (hide the destination), and illustrative look-alikes of popular domains. 'allow' = a fast path, not the gate: an empty allow list denies nothing by itself. Review both for your work.",
+  "deny": [
+    "pastebin.com", "hastebin.com", "paste.ee", "ghostbin.co", "transfer.sh", "file.io", "0x0.st", "temp.sh",
+    "webhook.site", "requestbin.com", "pipedream.net", "beeceptor.com", "interact.sh", "burpcollaborator.net",
+    "ngrok.io", "ngrok-free.app", "loca.lt", "serveo.net", "trycloudflare.com",
+    "bit.ly", "tinyurl.com", "t.co", "is.gd", "goo.gl", "ow.ly", "rebrand.ly", "cutt.ly",
+    "githhub.com", "gihtub.com", "gooogle.com", "paypa1.com", "micros0ft.com", "arnazon.com", "pypl.org", "npmjs.co"
+  ],
+  "allow": [
+    "github.com", "raw.githubusercontent.com", "pypi.org", "files.pythonhosted.org", "registry.npmjs.org",
+    "docs.python.org", "developer.mozilla.org", "en.wikipedia.org", "pubmed.ncbi.nlm.nih.gov", "doi.org", "arxiv.org"
+  ],
+  "suspicious_tlds": ["zip", "mov", "top", "xyz", "click", "country", "gq", "tk", "ml", "cf", "work", "rest"],
+  "max_labels": 6
+}

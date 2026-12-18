@@ -1,0 +1,183 @@
+{
+  "_note": "Security guards (INSTALL step 11). Guards BLOCK on purpose (exit 2), so they never end in '|| exit 0', which would turn every block into a pass. A MISSING guard does not block (fail-open), but its 'test -f' branch writes a 'guard-missing' line to state/security_events.jsonl and a warning to stderr, so a moved or deleted guard is never a silent pass; to fail closed instead, change that branch's 'exit 0' to 'exit 2' (docs/16). Audit hooks never block and use '|| exit 0'. Every list they read is an example: configure the 'security' section of .claude/reachos-kit.json first.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 10,
+            "command": "test -f \"$CLAUDE_PROJECT_DIR/.claude/hooks/security/destructive_command_guard.py\" || { test -L \"$CLAUDE_PROJECT_DIR/state/security_events.jsonl\" || printf '{\"ts\":\"%s\",\"guard\":\"destructive_command_guard.py\",\"verdict\":\"guard-missing\"}\\n' \"$(date -u +%Y-%m-%dT%H:%M:%SZ)\" >> \"$CLAUDE_PROJECT_DIR/state/security_events.jsonl\" 2>/dev/null; echo \"[reachos] destructive_command_guard.py is missing: this guard is NOT enforced\" >&2; exit 0; }; python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/security/destructive_command_guard.py\""
+          },
+          {
+            "type": "command",
+            "timeout": 10,
+            "command": "test -f \"$CLAUDE_PROJECT_DIR/.claude/hooks/security/sql_guard.py\" || { test -L \"$CLAUDE_PROJECT_DIR/state/security_events.jsonl\" || printf '{\"ts\":\"%s\",\"guard\":\"sql_guard.py\",\"verdict\":\"guard-missing\"}\\n' \"$(date -u +%Y-%m-%dT%H:%M:%SZ)\" >> \"$CLAUDE_PROJECT_DIR/state/security_events.jsonl\" 2>/dev/null; echo \"[reachos] sql_guard.py is missing: this guard is NOT enforced\" >&2; exit 0; }; python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/security/sql_guard.py\""
+          },
+          {
+            "type": "command",
+            "timeout": 10,
+            "command": "test -f \"$CLAUDE_PROJECT_DIR/.claude/hooks/security/find_follow_guard.py\" || { test -L \"$CLAUDE_PROJECT_DIR/state/security_events.jsonl\" || printf '{\"ts\":\"%s\",\"guard\":\"find_follow_guard.py\",\"verdict\":\"guard-missing\"}\\n' \"$(date -u +%Y-%m-%dT%H:%M:%SZ)\" >> \"$CLAUDE_PROJECT_DIR/state/security_events.jsonl\" 2>/dev/null; echo \"[reachos] find_follow_guard.py is missing: this guard is NOT enforced\" >&2; exit 0; }; python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/security/find_follow_guard.py\""
+          },
+          {
+            "type": "command",
+            "timeout": 10,
+            "command": "test -f \"$CLAUDE_PROJECT_DIR/.claude/hooks/security/credential_read_guard.py\" || { test -L \"$CLAUDE_PROJECT_DIR/state/security_events.jsonl\" || printf '{\"ts\":\"%s\",\"guard\":\"credential_read_guard.py\",\"verdict\":\"guard-missing\"}\\n' \"$(date -u +%Y-%m-%dT%H:%M:%SZ)\" >> \"$CLAUDE_PROJECT_DIR/state/security_events.jsonl\" 2>/dev/null; echo \"[reachos] credential_read_guard.py is missing: this guard is NOT enforced\" >&2; exit 0; }; python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/security/credential_read_guard.py\""
+          },
+          {
+            "type": "command",
+            "timeout": 10,
+            "command": "test -f \"$CLAUDE_PROJECT_DIR/.claude/hooks/security/inbox_guard.py\" || { test -L \"$CLAUDE_PROJECT_DIR/state/security_events.jsonl\" || printf '{\"ts\":\"%s\",\"guard\":\"inbox_guard.py\",\"verdict\":\"guard-missing\"}\\n' \"$(date -u +%Y-%m-%dT%H:%M:%SZ)\" >> \"$CLAUDE_PROJECT_DIR/state/security_events.jsonl\" 2>/dev/null; echo \"[reachos] inbox_guard.py is missing: this guard is NOT enforced\" >&2; exit 0; }; python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/security/inbox_guard.py\""
+          },
+          {
+            "type": "command",
+            "timeout": 10,
+            "command": "test -f \"$CLAUDE_PROJECT_DIR/.claude/hooks/security/url_guard.py\" || { test -L \"$CLAUDE_PROJECT_DIR/state/security_events.jsonl\" || printf '{\"ts\":\"%s\",\"guard\":\"url_guard.py\",\"verdict\":\"guard-missing\"}\\n' \"$(date -u +%Y-%m-%dT%H:%M:%SZ)\" >> \"$CLAUDE_PROJECT_DIR/state/security_events.jsonl\" 2>/dev/null; echo \"[reachos] url_guard.py is missing: this guard is NOT enforced\" >&2; exit 0; }; python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/security/url_guard.py\""
+          },
+          {
+            "type": "command",
+            "timeout": 10,
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/security/audit_events.py\" wide-bash || exit 0"
+          }
+        ]
+      },
+      {
+        "matcher": "WebFetch",
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 10,
+            "command": "test -f \"$CLAUDE_PROJECT_DIR/.claude/hooks/security/url_guard.py\" || { test -L \"$CLAUDE_PROJECT_DIR/state/security_events.jsonl\" || printf '{\"ts\":\"%s\",\"guard\":\"url_guard.py\",\"verdict\":\"guard-missing\"}\\n' \"$(date -u +%Y-%m-%dT%H:%M:%SZ)\" >> \"$CLAUDE_PROJECT_DIR/state/security_events.jsonl\" 2>/dev/null; echo \"[reachos] url_guard.py is missing: this guard is NOT enforced\" >&2; exit 0; }; python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/security/url_guard.py\""
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 10,
+            "command": "test -f \"$CLAUDE_PROJECT_DIR/.claude/hooks/security/workspace_guard.py\" || { test -L \"$CLAUDE_PROJECT_DIR/state/security_events.jsonl\" || printf '{\"ts\":\"%s\",\"guard\":\"workspace_guard.py\",\"verdict\":\"guard-missing\"}\\n' \"$(date -u +%Y-%m-%dT%H:%M:%SZ)\" >> \"$CLAUDE_PROJECT_DIR/state/security_events.jsonl\" 2>/dev/null; echo \"[reachos] workspace_guard.py is missing: this guard is NOT enforced\" >&2; exit 0; }; python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/security/workspace_guard.py\""
+          },
+          {
+            "type": "command",
+            "timeout": 10,
+            "command": "test -f \"$CLAUDE_PROJECT_DIR/.claude/hooks/security/sync_folder_guard.py\" || { test -L \"$CLAUDE_PROJECT_DIR/state/security_events.jsonl\" || printf '{\"ts\":\"%s\",\"guard\":\"sync_folder_guard.py\",\"verdict\":\"guard-missing\"}\\n' \"$(date -u +%Y-%m-%dT%H:%M:%SZ)\" >> \"$CLAUDE_PROJECT_DIR/state/security_events.jsonl\" 2>/dev/null; echo \"[reachos] sync_folder_guard.py is missing: this guard is NOT enforced\" >&2; exit 0; }; python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/security/sync_folder_guard.py\""
+          },
+          {
+            "type": "command",
+            "timeout": 10,
+            "command": "test -f \"$CLAUDE_PROJECT_DIR/.claude/hooks/security/inbox_guard.py\" || { test -L \"$CLAUDE_PROJECT_DIR/state/security_events.jsonl\" || printf '{\"ts\":\"%s\",\"guard\":\"inbox_guard.py\",\"verdict\":\"guard-missing\"}\\n' \"$(date -u +%Y-%m-%dT%H:%M:%SZ)\" >> \"$CLAUDE_PROJECT_DIR/state/security_events.jsonl\" 2>/dev/null; echo \"[reachos] inbox_guard.py is missing: this guard is NOT enforced\" >&2; exit 0; }; python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/security/inbox_guard.py\""
+          },
+          {
+            "type": "command",
+            "timeout": 10,
+            "command": "test -f \"$CLAUDE_PROJECT_DIR/.claude/hooks/security/change_script_gate.py\" || { test -L \"$CLAUDE_PROJECT_DIR/state/security_events.jsonl\" || printf '{\"ts\":\"%s\",\"guard\":\"change_script_gate.py\",\"verdict\":\"guard-missing\"}\\n' \"$(date -u +%Y-%m-%dT%H:%M:%SZ)\" >> \"$CLAUDE_PROJECT_DIR/state/security_events.jsonl\" 2>/dev/null; echo \"[reachos] change_script_gate.py is missing: this guard is NOT enforced\" >&2; exit 0; }; python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/security/change_script_gate.py\""
+          }
+        ]
+      },
+      {
+        "matcher": "Read|Grep|Glob|NotebookRead",
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 10,
+            "command": "test -f \"$CLAUDE_PROJECT_DIR/.claude/hooks/security/credential_read_guard.py\" || { test -L \"$CLAUDE_PROJECT_DIR/state/security_events.jsonl\" || printf '{\"ts\":\"%s\",\"guard\":\"credential_read_guard.py\",\"verdict\":\"guard-missing\"}\\n' \"$(date -u +%Y-%m-%dT%H:%M:%SZ)\" >> \"$CLAUDE_PROJECT_DIR/state/security_events.jsonl\" 2>/dev/null; echo \"[reachos] credential_read_guard.py is missing: this guard is NOT enforced\" >&2; exit 0; }; python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/security/credential_read_guard.py\""
+          },
+          {
+            "type": "command",
+            "timeout": 10,
+            "command": "test -f \"$CLAUDE_PROJECT_DIR/.claude/hooks/security/pdf_guard.py\" || { test -L \"$CLAUDE_PROJECT_DIR/state/security_events.jsonl\" || printf '{\"ts\":\"%s\",\"guard\":\"pdf_guard.py\",\"verdict\":\"guard-missing\"}\\n' \"$(date -u +%Y-%m-%dT%H:%M:%SZ)\" >> \"$CLAUDE_PROJECT_DIR/state/security_events.jsonl\" 2>/dev/null; echo \"[reachos] pdf_guard.py is missing: this guard is NOT enforced\" >&2; exit 0; }; python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/security/pdf_guard.py\""
+          }
+        ]
+      },
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 10,
+            "command": "test -f \"$CLAUDE_PROJECT_DIR/.claude/hooks/security/tier_guard.py\" || { test -L \"$CLAUDE_PROJECT_DIR/state/security_events.jsonl\" || printf '{\"ts\":\"%s\",\"guard\":\"tier_guard.py\",\"verdict\":\"guard-missing\"}\\n' \"$(date -u +%Y-%m-%dT%H:%M:%SZ)\" >> \"$CLAUDE_PROJECT_DIR/state/security_events.jsonl\" 2>/dev/null; echo \"[reachos] tier_guard.py is missing: this guard is NOT enforced\" >&2; exit 0; }; python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/security/tier_guard.py\""
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 10,
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/security/output_secret_scrub.py\" || exit 0"
+          }
+        ]
+      },
+      {
+        "matcher": "WebFetch|WebSearch|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 10,
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/security/audit_events.py\" url || exit 0"
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 10,
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/security/audit_events.py\" tmp-write || exit 0"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 10,
+            "command": "test -f \"$CLAUDE_PROJECT_DIR/.claude/hooks/security/prompt_secret_guard.py\" || { test -L \"$CLAUDE_PROJECT_DIR/state/security_events.jsonl\" || printf '{\"ts\":\"%s\",\"guard\":\"prompt_secret_guard.py\",\"verdict\":\"guard-missing\"}\\n' \"$(date -u +%Y-%m-%dT%H:%M:%SZ)\" >> \"$CLAUDE_PROJECT_DIR/state/security_events.jsonl\" 2>/dev/null; echo \"[reachos] prompt_secret_guard.py is missing: this guard is NOT enforced\" >&2; exit 0; }; python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/security/prompt_secret_guard.py\""
+          }
+        ]
+      }
+    ],
+    "ConfigChange": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 10,
+            "command": "test -f \"$CLAUDE_PROJECT_DIR/.claude/hooks/security/settings_change_guard.py\" || { test -L \"$CLAUDE_PROJECT_DIR/state/security_events.jsonl\" || printf '{\"ts\":\"%s\",\"guard\":\"settings_change_guard.py\",\"verdict\":\"guard-missing\"}\\n' \"$(date -u +%Y-%m-%dT%H:%M:%SZ)\" >> \"$CLAUDE_PROJECT_DIR/state/security_events.jsonl\" 2>/dev/null; echo \"[reachos] settings_change_guard.py is missing: this guard is NOT enforced\" >&2; exit 0; }; python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/security/settings_change_guard.py\""
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 10,
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/security/audit_events.py\" permission || exit 0"
+          }
+        ]
+      }
+    ],
+    "PermissionDenied": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 10,
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/security/audit_events.py\" permission || exit 0"
+          }
+        ]
+      }
+    ]
+  }
+}

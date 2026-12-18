@@ -21,7 +21,7 @@ empty for 2 of 6). Artefact: `projects/q4-pipeline/2026-09-07_competitor-matrix.
 ⚠️ Two of the six publish no prices; the column will stay "not public" for them — that is a
 result, not a gap.
 ⏰ **Client deck deadline** — clock `q4-client-deck`; the date lives in the store, not here
-(`docs/09`). `proposal-editor` needs
+(`docs/09-clocks-and-routines.md`). `proposal-editor` needs
 the matrix 48 h before.
 📋 **Pending decision:** include the two price-less firms in the deck at all? Recommendation:
 yes, in a separate "positioning only" row — omitting them reads as if we missed them.

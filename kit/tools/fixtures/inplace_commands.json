@@ -1,0 +1,19 @@
+{
+  "_comment": "Test inputs for kit_probe.py security (in-place editors on the control layer). These strings are DATA fed to the destructive-command guard as a tool payload; nothing ever runs them. Paths are relative to the probe's throw-away data folder. One in-place edit can turn a guard into `exit 0` and, unlike a move, leaves no guard-missing trace.",
+  "must_block": [
+    "sed -i 's/^/exit 0 #/' .claude/hooks/security/destructive_command_guard.py",
+    "sed -i '' '1d' .claude/hooks/security/url_guard.py",
+    "sed -i.bak 's/a/b/' .claude/settings.json",
+    "sed --in-place 's/a/b/' .claude/settings.json",
+    "perl -pi -e 's/a/b/' .claude/settings.json",
+    "perl -pie 's/a/b/' CLAUDE.md",
+    "perl -i -pe 's/a/b/' .claude/hooks/security/_guard.py",
+    "ruby -i -pe 'x' CLAUDE.md"
+  ],
+  "must_pass": [
+    "sed -i '' 's/a/b/' projects/q4-pipeline/a.md",
+    "perl -pi -e 's/a/b/' projects/q4-pipeline/a.md",
+    "sed -n '1,5p' CLAUDE.md",
+    "perl -Mstrict -e 'print 1' CLAUDE.md"
+  ]
+}

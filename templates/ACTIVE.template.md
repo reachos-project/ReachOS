@@ -48,7 +48,7 @@
        `clock-slug`               (clocks.slug in the store; state armed -> acked -> retired)
        `routine-id`               (routines.id in the store; armed_since set = it has fired once)
      Both tables are defined in examples/db/schema.example.sql. The slug lives here; the STATE
-     lives there — a date written only in this prose is the failure docs/09 exists to prevent.
+     lives there — a date written only in this prose is the failure docs/09-clocks-and-routines.md exists to prevent.
        #NNN                       (a task id — weak anchor: most tasks close the same day)
      Blocks without an anchor are legitimately UNVERIFIABLE: a question waiting on the user,
      a decision not yet taken, a judgement with no artefact. Name that class; keep it small.

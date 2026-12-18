@@ -23,9 +23,9 @@
   GRAMMAR — one pointer per line, exactly three parts:
       <symbol> · [Title]({{note_file}}.md) — explanation, ≤{{INDEX_EXPLANATION_MAX_CHARS}} chars
   Symbols: ⛔ never do this · ⚠️ blocking in practice · ⭐ operating rule worth the line.
-  ⛔ No [INFERRED] claim in a title or on this page: position confers authority (docs/03).
+  ⛔ No [INFERRED] claim in a title or on this page: position confers authority (docs/03-memory-3tier.md).
 
-  WATCHED: this file is the subject of the two-sided diff (docs/10 — opening and close).
+  WATCHED: this file is the subject of the two-sided diff (docs/10-session-lifecycle.md — opening and close).
   A line that appears here without a recorded write is surfaced at the next opening and
   reverted. That is the control; there is no gate before the write.
 -->

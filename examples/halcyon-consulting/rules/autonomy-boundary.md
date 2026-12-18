@@ -4,7 +4,7 @@
 **Applies to:** Halcyon only — every change it makes to a control, guard, rule, or safety envelope
 **Type:** governance; decides who may act, not what is correct
 
-<!-- FICTIONAL instance of templates/rules/rule.template.md. Golden rule 8, docs/01. -->
+<!-- FICTIONAL instance of templates/rules/rule.template.md. Golden rule 8, docs/01-orchestration.md. -->
 
 ---
 
@@ -41,7 +41,7 @@ silence, not quietly defer.
    **executed** (one semantic search, one verbatim search) and never answered from memory, and
    ending with question 5, *who watches that this stays alive?*
 3. If the change repairs something that stopped doing what was decided, it is a **correction**,
-   and Halcyon makes it alone — unless one of the three marks in `docs/01` § "Malfunction is not
+   and Halcyon makes it alone — unless one of the three marks in `docs/01-orchestration.md` § "Malfunction is not
    design" applies, in which case it is design and goes to the person.
 4. Bring the proposal with the measurement attached, and let the person decide.
 

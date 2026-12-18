@@ -5,22 +5,36 @@ This product is licensed under the Apache License, Version 2.0 (code and
 templates) and CC-BY-4.0 (documentation). See LICENSE and LICENSE-docs.
 
 ================================================================================
-Notice of modifications (Apache-2.0 Section 4(c))
+Notice of modifications (Apache-2.0 Sections 4(b)-4(d))
 ================================================================================
 
-All files in this repository are original compositions written from scratch.
-None were imported, copied, or directly modified from the upstream projects
-listed below. The relationship to those upstreams is one of conceptual descent
-and conscious attribution — not file-level derivation.
+Documentation and templates in this repository are original compositions.
+Source code and skills under `kit/` were newly written for this repository but
+implement mechanisms that descend from the upstream project `freskhu/genesis`
+listed below, and are distributed as Derivative Works. Each such file carries a
+header stating that it was modified and from which upstream it descends. No
+upstream file is reproduced verbatim.
+
+This product includes software developed by Simão Curval Ferreira
+(https://github.com/freskhu).
+
+The skill `grill-me` (kit/claude/skills/grill-me/) is adapted from
+mattpocock/skills (https://github.com/mattpocock/skills),
+Copyright (c) 2026 Matt Pocock, used under the MIT License, whose full text
+is reproduced in THIRD_PARTY_NOTICES. The skills `write-plan` and `brainstorm-before-build` are
+independent works inspired by ideas in obra/superpowers
+(https://github.com/obra/superpowers, MIT, Copyright (c) 2025 Jesse Vincent);
+no text of that project is reproduced, and they carry no modification header
+because they are not derived from a file.
 
 ================================================================================
 Lineage and attribution
 ================================================================================
 
-This reference architecture descends from two upstream projects. It is a
-clean-room rewrite — patterns re-expressed from concept, with generic
-placeholders and fictional examples — not a copy of either upstream. Credit is
-given here gratefully and explicitly.
+This reference architecture descends from two upstream projects. Its
+documentation is a clean-room rewrite — patterns re-expressed from concept,
+with generic placeholders and fictional examples — not a copy of either
+upstream. Credit is given here gratefully and explicitly.
 
 --------------------------------------------------------------------------------
 1. freskhu/genesis  — Apache License 2.0
@@ -29,14 +43,16 @@ given here gratefully and explicitly.
 
 The functional structure of this project — the CEO-virtual orchestration model,
 specialised-agent delegation, smart routing, the quality gate, the skills/hooks
-layout, and the transactional-store schema conventions — descends from the
-`genesis` project by freskhu, who shared the structure with our team privately,
-ahead of that project's public release. `genesis` is distributed under the
-Apache License 2.0; this project preserves that attribution as required for
-derivative works. Where this repository reproduces upstream names or schema
-nomenclature (for example the traceability tables `procedural_memory` and
-`activity_history`), the reproduction is conscious and attributed, never
-accidental.
+layout, the session opening and closing, the pre-compaction save, and the
+transactional-store schema conventions — descends from the `genesis` project by
+freskhu, who shared the structure with our team privately, ahead of that
+project's public release. `genesis` is distributed under the Apache License
+2.0; this project preserves that attribution as required for derivative works.
+Where this repository reproduces upstream names or schema nomenclature (for
+example the skill names `session-start`, `grill-me`, `kaizen`, `hire` and
+`db-health`, the pre-compaction save, and the traceability tables
+`procedural_memory` and `activity_history`), the reproduction is conscious and
+attributed, never accidental.
 
 --------------------------------------------------------------------------------
 2. MemPalace/mempalace  — MIT License
@@ -59,7 +75,8 @@ Third-party product observed — not a lineage, not a dependency
 
 `docs/14-runtime-observed.md` reports observations of the behaviour of Claude Code,
 a command-line agent runtime published by Anthropic PBC, which the authors license
-and operate. The architecture in this repository was developed and exercised on it.
+and operate. The architecture in this repository was developed and exercised on it,
+and `INSTALL.md` explains how to install the kit on it.
 
 This is not a lineage relationship and is recorded separately for that reason. No
 code, text, or other protected expression of Anthropic PBC is incorporated into or

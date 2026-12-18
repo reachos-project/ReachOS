@@ -121,6 +121,33 @@ spaces for {A}, {B}, {C} — rename or add any of these."*
    ⚠️ **Derive the critical-path set from what is actually watched, never from a list typed by
    hand.** A hand-kept list drifts from reality and each divergence sends a false alarm.
 
+22. **Security hooks.** *"There is also a set of guards that check each action before it runs.
+    Do you want all of them, some of them, or none?"* Show the list, one line each, and record
+    the answer; install what was chosen in `INSTALL.md` step 11 (design: `docs/16-security-hooks.md`).
+
+   | Guard | What it does, in one line |
+   |---|---|
+   | destructive command guard | refuses deleting or overwriting the protected files, scripts that would, and catastrophic commands |
+   | SQL guard | keeps direct database access read-only; writes go through the store's own tool |
+   | find guard | makes searches follow linked folders, and refuses searches that delete or execute |
+   | URL guard | refuses paste sites, tunnels, shorteners, look-alike domains and URLs with embedded passwords |
+   | workspace guard | writes only inside the project; protected configuration only in a window you open |
+   | tier guard | gives each agent only the tools and folders its tier allows |
+   | synced-folder guard | keeps secrets and databases out of cloud-synced folders |
+   | inbox guard | your drop folder is read-only for the assistant |
+   | settings-change guard | refuses changes to project settings mid-session without a window |
+   | credential read guard | the assistant never reads your keys, tokens or cloud credentials |
+   | prompt secret guard | a message you send with a key in it is stopped before it is stored |
+   | output secret notice | when a tool shows a secret, the assistant is told not to repeat it |
+   | PDF guard | PDFs with scripts or embedded files are not opened |
+   | change-script gate | scripts you will run to change configuration must log, back up and say how to undo |
+   | audit records | permission prompts, sites reached and risky commands are recorded for the session close |
+
+   **Recommend "all", and say the cost:** a guard sometimes refuses something legitimate, and
+   then the answer is a window you open or a setting you change — never switching the guard off
+   in a hurry. **"None" is a valid answer:** record it, and say that the sandbox and the deny list
+   still apply. Whatever the choice, run `python3 tools/kit_probe.py security` after installing.
+
 ## Step 7 — Show the artefacts
 
 Write, **and display**, two things:

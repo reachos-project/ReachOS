@@ -6,7 +6,7 @@ created: "2026-09-01"
 # Q4 pipeline
 
 **Six-firm competitor matrix feeding a client deck.** The deadline is clock `q4-client-deck`
-in the store — repeating it here would be a third copy free to drift (`docs/09`).
+in the store — repeating it here would be a third copy free to drift (`docs/09-clocks-and-routines.md`).
 
 ## What is known, and how
 
