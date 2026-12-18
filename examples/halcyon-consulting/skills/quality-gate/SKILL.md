@@ -33,7 +33,7 @@ model: a lightweight model — this is a checklist, not a judgement call
 5. **Check every figure carries a source and a date** ([[reference_number_provenance_rule]]);
    an unsourced number fails **content check 3 (coherence)**, and is raised as a blocker by house
    rule rather than by the structural list — none of the nine structural items covers provenance.
-6. **Apply the decision ladder** — first branch that matches wins, per `docs/04`.
+6. **Apply the decision ladder** — first branch that matches wins, per `docs/04-quality-gate.md`.
 
 ## Output
 

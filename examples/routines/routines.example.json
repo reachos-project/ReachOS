@@ -1,0 +1,42 @@
+{
+  "schema": "routines-1",
+  "_comment": "Example routine registry for a heartbeat daemon (docs/06-heartbeat.md, docs/09-clocks-and-routines.md). The daemon does NOT run a routine: when one is due it queues a banner-only item, and the next session decides and runs it. Every routine starts enabled:false (an arming gate): arm one at a time and prove it before retiring whatever used to trigger it. 'activity_action' is the completion criterion -- the routine counts as done only when an activity_history row with one of these actions exists after it became due; a reminder sent is not a routine done. 'autonomy' is the class from the store's routines table: measure-only (run it and report), propose-and-hold (run it, keep the conclusion for the user's decision), ask-first.",
+  "routines": [
+    {
+      "id": "weekly_digest",
+      "enabled": false,
+      "recurrence": {"type": "weekly", "weekday": 4, "at_local": "17:00", "tz": "{{TIMEZONE}}"},
+      "activity_action": ["weekly_digest"],
+      "suggested_action": "Weekly digest for the user -- the reader is the user, and the digest is for a decision, not for the archive. Sources: activity_history of the last 7 days by action; the session_close rows of the period; memory notes created or corrected; the series of framing corrections. REQUIRED BEFORE WRITING: read the PREVIOUS digest. A digest that does not read the last one repeats itself and accumulates nothing. Proof of life: a file in projects/digests/ and the activity row.",
+      "autonomy": "propose-and-hold",
+      "autonomy_reason": "the measurement is mine; what comes out of it is the user's to decide"
+    },
+    {
+      "id": "status_drift_daily",
+      "enabled": false,
+      "recurrence": {"type": "fixed_interval_days", "interval_days": 1, "anchor_date": "2026-01-05", "at_local": "08:15", "tz": "{{TIMEZONE}}"},
+      "activity_action": ["status_drift_sweep"],
+      "suggested_action": "Daily status-drift sweep (1-3 min). (1) Tasks in open, in_progress AND review: cross-check each with the shelf and with reality (files, activity); close what is done with the right status, refresh stale summaries. 'review' is mandatory in the sweep: a sweep that never opens a bucket reports clean while tasks pile up in it. (2) A task that is 'blocked' must NAME what blocks it (the user, a declared dependency, an external event); with no named third party it is not blocked -- it is open. (3) Banner: 'Drift sweep: N tasks corrected'. Do not close a visual or client-facing deliverable without the quality gate.",
+      "autonomy": "measure-only",
+      "autonomy_reason": "restoring the recorded state to reality restores what was decided"
+    },
+    {
+      "id": "memory_usage_review",
+      "enabled": false,
+      "recurrence": {"type": "fixed_interval_days", "interval_days": 14, "anchor_date": "2026-01-05", "at_local": "09:00", "tz": "{{TIMEZONE}}"},
+      "activity_action": ["memory_maintenance"],
+      "suggested_action": "Run the memory-maintenance skill. Promotion and demotion candidates are presented as one batch; nothing moves without the user's yes.",
+      "autonomy": "propose-and-hold",
+      "autonomy_reason": "the index is loaded every session; changing it is the user's call"
+    },
+    {
+      "id": "retrieval_eval_monthly",
+      "enabled": false,
+      "recurrence": {"type": "monthly", "day": 1, "at_local": "10:00", "tz": "{{TIMEZONE}}"},
+      "activity_action": ["retrieval_eval"],
+      "suggested_action": "Re-run the fixed question bank against the semantic search and record recall@5, recall@10 and MRR with the bank's name. Compare only rows from the same bank. Report a drop of more than five points to the user.",
+      "autonomy": "measure-only",
+      "autonomy_reason": "pure measurement -- always run, always report"
+    }
+  ]
+}

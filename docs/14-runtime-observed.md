@@ -1,6 +1,6 @@
 # 14 — What the runtime actually does (observed, not documented)
 
-> **Scope.** `docs/13` says what a host must *provide*. This page says how one such host actually
+> **Scope.** `docs/13-runtime-requirements.md` says what a host must *provide*. This page says how one such host actually
 > *behaves* — the mechanics you only meet by operating a fleet for months, and which a competent
 > builder will usually assume the other way round.
 
