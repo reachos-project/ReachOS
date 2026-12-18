@@ -1,0 +1,18 @@
+{
+  "_note": "EXAMPLE tiers for tier_guard.py. An illustration of the mechanism, not a recommended policy and not anyone's real one. Map each agent slug to a tier; an unmapped agent gets default_tier, so make that the narrowest. write_roots is relative to the project root; omit it to leave writing to the other guards.",
+  "main_tier": "main",
+  "default_tier": "reader",
+  "tiers": {
+    "main": {"deny_tools": []},
+    "reader": {"deny_tools": ["Write", "Edit", "MultiEdit", "NotebookEdit", "Bash"]},
+    "writer": {"deny_tools": ["Bash"], "write_roots": ["projects", "/tmp", "/private/tmp"]},
+    "builder": {"deny_tools": [], "write_roots": ["projects", "tools", "/tmp", "/private/tmp"]}
+  },
+  "agents": {
+    "senior-researcher": "reader",
+    "market-analyst": "reader",
+    "knowledge-steward": "writer",
+    "proposal-editor": "writer",
+    "web-developer": "builder"
+  }
+}
