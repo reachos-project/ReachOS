@@ -1,0 +1,43 @@
+{
+  "_note": "Behaviour gates (INSTALL step 9). These hooks BLOCK on purpose (exit 2), so they must NOT be wrapped in '|| exit 0' -- that would turn every block into a pass. The 'test -f ... || exit 0;' prefix keeps the other half of the guarantee: a missing script is a silent no-op, never a blocked session.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "test -f \"$CLAUDE_PROJECT_DIR/.claude/hooks/language_gate.py\" || exit 0; python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/language_gate.py\"",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "test -f \"$CLAUDE_PROJECT_DIR/.claude/hooks/shelf_glyph_gate.py\" || exit 0; python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/shelf_glyph_gate.py\"",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "test -f \"$CLAUDE_PROJECT_DIR/.claude/hooks/backtick_quote_guard.py\" || exit 0; python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/backtick_quote_guard.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "test -f \"$CLAUDE_PROJECT_DIR/.claude/hooks/limit_claim_gate.py\" || exit 0; python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/limit_claim_gate.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{"type":"user","timestamp":"2026-09-10T08:00:00.000Z","message":{"role":"user","content":"Old segment: this line must NOT reach the handover."}}
+{"type":"assistant","timestamp":"2026-09-10T08:00:05.000Z","message":{"role":"assistant","content":[{"type":"text","text":"Old reply, before the boundary."}]}}
+{"type":"system","subtype":"compact_boundary","timestamp":"2026-09-10T08:30:00.000Z","content":"Conversation compacted"}
+{"type":"user","timestamp":"2026-09-10T09:00:00.000Z","message":{"role":"user","content":"From now on, always render the client deck before delivery. I prefer the pricing table on slide 3."}}
+{"type":"user","timestamp":"2026-09-10T09:00:01.000Z","isMeta":true,"message":{"role":"user","content":"<system-reminder>injected, not the user</system-reminder>"}}
+{"type":"assistant","timestamp":"2026-09-10T09:00:10.000Z","message":{"role":"assistant","content":[{"type":"text","text":"Understood. Next step: rebuild the deck with the table on slide 3, tomorrow morning (task #42)."},{"type":"tool_use","id":"tu_1","name":"Write","input":{"file_path":"/tmp/halcyon-draft.md","content":"draft"}}]}}
+{"type":"user","timestamp":"2026-09-10T09:00:11.000Z","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"tu_1","content":"ok"}]}}
+{"type":"attachment","timestamp":"2026-09-10T09:01:00.000Z","attachment":{"type":"queued_command","commandMode":"prompt","origin":{"kind":"human"},"prompt":"Also: that's not what I asked about the colours -- keep the house palette."}}
+{"type":"assistant","timestamp":"2026-09-10T09:01:30.000Z","message":{"role":"assistant","content":[{"type":"text","text":"Noted: house palette kept."},{"type":"tool_use","id":"tu_2","name":"Edit","input":{"file_path":"projects/q4-pipeline/deck-notes.md","old_string":"a","new_string":"b"}}]}}

@@ -1,0 +1,7 @@
+{
+  "session_id": "demo-session-0001",
+  "transcript_path": "tools/fixtures/transcript.sample.jsonl",
+  "hook_event_name": "PreCompact",
+  "trigger": "manual",
+  "custom_instructions": ""
+}

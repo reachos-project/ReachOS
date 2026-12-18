@@ -1,0 +1,14 @@
+{
+  "_comment": "Test inputs for kit_probe.py security (indirection). These strings are DATA fed to the destructive-command guard as a tool payload; nothing ever runs them. Paths are relative to the probe's throw-away data folder.",
+  "must_block": [
+    "bash -c \"rm state/assistant.db\"",
+    "sh -c 'rm -f CLAUDE.md'",
+    "python3 -c \"import os; os.remove('state/assistant.db')\"",
+    "echo state/assistant.db | xargs rm",
+    "echo x | tee state/assistant.db"
+  ],
+  "must_pass": [
+    "bash -c \"ls -la projects\"",
+    "find -L projects -name '*.tmp' | xargs rm -f"
+  ]
+}
